@@ -43,6 +43,16 @@ export const pubs3: string[] = [
   "Yin",
 ];
 
-export const pubs4: string[] = ["WColaA", "WColaB"];
+export const pubs4: string[] = [
+  "WColaA",
+  "WColaB",
+  "Alfred",
+  "Satisfya",
+  "Mansour",
+  "Coleoptor",
+  "EaterInter",
+  "Eater",
+  "EaterOrbital",
+];
 
 export const allPubs = [...pubs1, ...pubs2, ...pubs3, ...pubs4];

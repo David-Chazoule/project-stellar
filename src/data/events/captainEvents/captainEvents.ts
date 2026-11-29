@@ -208,20 +208,20 @@ Vous quittez votre fauteuil et décidez de retourner dans votre chambre, satisfa
 
 Vous vous arrêtez pour écouter cette conversation particulièrement animée.
 
-« Attends, mais mec, comment tu peux penser que G-Cola, c'est dégueulasse ? C'est le cola original, putain ! » s'exclame {0} en agitant les bras.
+« Attends, mais mec, comment tu peux penser que W-Cola, c'est dégueulasse ? C'est le cola original, putain ! » s'exclame {0} en agitant les bras.
 
-« Mais tu racontes quoi ? Cola-Stars, c'est tellement meilleur ! Le goût est plus explosif, plus sucré, et puis cette petite pointe d'agrumes citronnés ! Mec, G-Cola, c'est pour les lopettes ! » réplique sèchement {1}.
+« Mais tu racontes quoi ? Cola-Stars, c'est tellement meilleur ! Le goût est plus explosif, plus sucré, et puis cette petite pointe d'agrumes citronnés ! Mec, W-Cola, c'est pour les lopettes ! » réplique sèchement {1}.
 
-« Capitaine ! Dites-lui que G-Cola est la meilleure boisson ! » lance {0} en se tournant vers vous.`,
+« Capitaine ! Dites-lui que W-Cola est la meilleure boisson ! » lance {0} en se tournant vers vous.`,
     participantCount: 2,
     choices: [
       {
         id: "choice-1",
-        label: "G-Cola",
-        text: `Vous choisissez de prendre parti pour G-Cola.`,
+        label: "W-Cola",
+        text: `Vous choisissez de prendre parti pour W-Cola.`,
         result: {
           img: "",
-          text: `« Je préfère G-Cola, pour le coup. C'est moins agressif. Mais le vrai problème, ce n'est pas ce que je préfère. Le problème, c'est que vous êtes là à débattre de deux putains de sodas au lieu d'être à vos postes !
+          text: `« Je préfère W-Cola, pour le coup. C'est moins agressif. Mais le vrai problème, ce n'est pas ce que je préfère. Le problème, c'est que vous êtes là à débattre de deux putains de sodas au lieu d'être à vos postes !
 
 Alors tirez-vous de là ! Au boulot ! »
 

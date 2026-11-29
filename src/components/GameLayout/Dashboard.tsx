@@ -39,53 +39,57 @@ function Dashboard({ view, setView, crew, gameState }: Props) {
         <div className="dashboard-header">
           <p className="dashboard-kicker">SYSTÈME DE BORD // STELLAR</p>
         </div>
-        <button onClick={handleMissionSelection}>Missions</button>
 
-        <div className="dashboard-grid">
-          <div className="dashboard-card">
-            <p className="dashBoard-label">CREDITS</p>
-            <p className="dashboard-value">{gameState.credits}</p>
+        <div className="dashboard-content">
+          <div className="dashboard-grid">
+            <div className="dashboard-card">
+              <p className="dashboard-label">CRÉDITS</p>
+              <p className="dashboard-value">{gameState.credits}</p>
+            </div>
+
+            <div className="dashboard-card">
+              <p className="dashboard-label">COHÉSION</p>
+              <p className="dashboard-value">{gameState.cohesion} %</p>
+            </div>
+
+            <div className="dashboard-card">
+              <p className="dashboard-label">RÉPUTATION</p>
+              <p className="dashboard-value">{gameState.reputation}</p>
+            </div>
+
+            <div className="dashboard-card">
+              <p className="dashboard-label">DATE</p>
+              <p className="dashboard-value">{currentDate}</p>
+              <p className="dashboard-days">
+                JOURS ÉCOULÉS : {gameState.elapsedDays}
+              </p>
+            </div>
+
+            <div className="dashboard-card">
+              <p className="dashboard-label">ÉQUIPAGE</p>
+              <button className="dashboard-crew" onClick={handleCrew}>
+                <strong className="dashboard-value">{crew.length}/8</strong>
+              </button>
+            </div>
+
+            <div className="dashboard-card">
+              <p className="dashboard-label">LOCALISATION</p>
+              <p className="dashboard-value">{currentLocation.name}</p>
+            </div>
           </div>
 
-          <div className="dashboard-card">
-            <p className="dashBoard-label">COHESION</p>
-            <p className="dashboard-value">{gameState.cohesion} %</p>
-          </div>
-
-          <div className="dashboard-card">
-            <p className="dashBoard-label">REPUTATION</p>
-            <p className="dashboard-value">{gameState.reputation}</p>
-          </div>
-
-          <div className="dashboard-card">
-            <p className="dashBoard-label">DATE</p>
-            <p className="dashboard-value">{currentDate}</p>
-            <p>JOURS ÉCOULÉS : {gameState.elapsedDays}</p>
-          </div>
-
-          <div className="dashboard-card">
-            <p className="dashBoard-label">EQUIPAGE</p>
-            <button className="dashboard-crew" onClick={handleCrew}>
-              {" "}
-              <strong className="dashboard-value">{crew.length}/8</strong>
-            </button>
-          </div>
-
-          <div className="dashboard-card">
-            <p className="dashBoard-label">LOCALISATION</p>
-            <p className="dashboard-value">{currentLocation.name}</p>
-          </div>
           <div className="crew-debug">
-  {crew.map((member) => (
-    <div className="crew-debug-row" key={member.id}>
-      <span>{member.name}</span>
-      <span>❤️ {member.states.moral}</span>
-      <span>🧠 {member.states.forme}</span>
-    </div>
-  ))}
-</div>
+            <p className="crew-debug-title">ÉTAT DE L'ÉQUIPAGE</p>
+
+            {crew.map((member) => (
+              <div className="crew-debug-row" key={member.id}>
+                <span className="crew-debug-name">{member.name}</span>
+                <span>❤️ {member.states.moral}</span>
+                <span>⚡ {member.states.forme}</span>
+              </div>
+            ))}
+          </div>
         </div>
-        
       </div>
     </div>
   );
