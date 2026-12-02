@@ -5,11 +5,11 @@ export const getTravelEventType = (
   currentCycle: number,
 ): TravelEventType => {
   const distributions: Record<number, TravelEventType[]> = {
-    1: ["both"],
-    2: ["captain", "life"],
-    3: ["captain", "life", "both"],
-    4: ["captain", "life", "both", "life"],
-    5: ["captain", "life", "both", "captain", "life"],
+    1: ["life"],
+    2: ["both", "life"],
+    3: ["life", "both", "life"],
+    4: ["life", "both", "life", "life"],
+    5: ["both", "life", "life", "both", "life"],
   };
 
   return distributions[cycleCount]?.[currentCycle] ?? "both";
