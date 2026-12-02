@@ -12,9 +12,10 @@ type Props = {
   crew: Character[];
   setCrew: React.Dispatch<React.SetStateAction<Character[]>>;
   captainId: number | null;
-
   eventType: EventType;
   onComplete: () => void;
+  eventStartDay: number;
+  eventPeriodDuration: number;
 };
 
 export type CaptainEventStep = "intro" | "result" | "life";
@@ -25,6 +26,8 @@ function EventsFlow({
   captainId,
   eventType,
   onComplete,
+  eventStartDay,
+  eventPeriodDuration,
 }: Props) {
   const [captainEventStep, setCaptainEventStep] =
     useState<CaptainEventStep>("intro");
@@ -51,7 +54,13 @@ function EventsFlow({
       <div>
         {(eventType === "life" ||
           (eventType === "both" && captainEventStep === "life")) && (
-          <EventsLife crew={crew} setCrew={setCrew} onComplete={onComplete} />
+          <EventsLife
+            crew={crew}
+            setCrew={setCrew}
+            onComplete={onComplete}
+            eventStartDay={eventStartDay}
+            eventPeriodDuration={eventPeriodDuration}
+          />
         )}
       </div>
     </div>

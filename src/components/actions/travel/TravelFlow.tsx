@@ -38,7 +38,7 @@ function TravelFlow({
   captainId,
 }: Props) {
   const [step, setStep] = useState<
-    "departure"|"pub" | "events" | "transition" | "arrival"
+    "departure" | "pub" | "events" | "transition" | "arrival"
   >("departure");
 
   const [currentCycle, setCurrentCycle] = useState(0);
@@ -56,6 +56,15 @@ function TravelFlow({
   const elapsedTravelDays = Math.round(
     (travelDuration / (cycleCount + 1)) * currentCycle,
   );
+
+  const eventStartDay = gameState.elapsedDays;
+
+  const nextTransitionDays =
+    currentCycle + 1 < cycleCount
+      ? Math.round((travelDuration / (cycleCount + 1)) * (currentCycle + 1))
+      : travelDuration;
+
+  const eventPeriodDuration = nextTransitionDays - elapsedTravelDays;
 
   const eventType = getTravelEventType(cycleCount, currentCycle);
 
@@ -90,15 +99,13 @@ function TravelFlow({
     }
   };
 
-const handleTravelStart = () => {
-  if (cycleCount <= 1) {
-    setStep("pub");
-  } else {
-    setStep("events");
-  }
-};
-
-
+  const handleTravelStart = () => {
+    if (cycleCount <= 1) {
+      setStep("pub");
+    } else {
+      setStep("events");
+    }
+  };
 
   const handlePubContinue = () => {
     if (cycleCount === 0) {
@@ -150,13 +157,7 @@ const handleTravelStart = () => {
         />
       )}
 
-     {step === "pub" && (
-
-    <PubEvents onContinue={handlePubContinue}/>
-
-     )}
-
-
+      {step === "pub" && <PubEvents onContinue={handlePubContinue} />}
 
       {step === "events" && (
         <EventsFlow
@@ -166,6 +167,8 @@ const handleTravelStart = () => {
           captainId={captainId}
           eventType={eventType}
           onComplete={handleCycleComplete}
+           eventStartDay={eventStartDay}
+  eventPeriodDuration={eventPeriodDuration}
         />
       )}
     </div>

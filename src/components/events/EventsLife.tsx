@@ -1,9 +1,10 @@
 import { useState } from "react";
 
 import { lifeEvents } from "@/data/events/lifeEvents/lifeEvents";
-
+import { getRandomEventDays } from "@/logic/getRandomEventsDays/getRandomEventDays";
 import type { LifeEvent } from "@/types/lifeEvent";
 import type { Character } from "@/types/character";
+import { formatDate, START_DATE, addDays } from "@/utils/gameDate";
 import type { View } from "@/types/gameState";
 import {
   Zap,
@@ -21,9 +22,17 @@ type Props = {
   crew: Character[];
   setCrew: React.Dispatch<React.SetStateAction<Character[]>>;
   onComplete: () => void;
+  eventStartDay: number;
+  eventPeriodDuration: number;
 };
 
-function EventsLife({ crew, setCrew, onComplete }: Props) {
+function EventsLife({
+  crew,
+  setCrew,
+  onComplete,
+  eventStartDay,
+  eventPeriodDuration,
+}: Props) {
   function shuffleLifeEvent(lifeEvents: LifeEvent[]) {
     const copyLifeEvent = [...lifeEvents];
     for (let i = copyLifeEvent.length - 1; i > 0; i--) {
@@ -75,9 +84,18 @@ function EventsLife({ crew, setCrew, onComplete }: Props) {
     });
   }
 
-  const [preparedEvents] = useState(() =>
-    assignParticipants(shuffleLifeEvent(lifeEvents).slice(0, 4), crew),
-  );
+  const [preparedEvents] = useState(() => {
+    const events = assignParticipants(
+      shuffleLifeEvent(lifeEvents).slice(0, 4),
+      crew,
+    );
+    const randomDays = getRandomEventDays(eventPeriodDuration, events.length);
+
+    return events.map((item, index) => ({
+      ...item,
+      eventDay: eventStartDay + randomDays[index],
+    }));
+  });
 
   function naming(member: Character[], text: string) {
     const parts = text.split(/(\{\d+\})/);
@@ -321,8 +339,9 @@ function EventsLife({ crew, setCrew, onComplete }: Props) {
       </div>
 
       <div className="life-event-card-box">
-        {preparedEvents.map(({ event, participants }) => (
+        {preparedEvents.map(({ event, participants, eventDay }) => (
           <div className="life-event-card" key={event.id}>
+            <p className="life-event-date">{formatDate(addDays(START_DATE, eventDay))}</p>
             <p className="lifeEvent-text">{naming(participants, event.text)}</p>
 
             {(event.result?.participants || event.result?.allCrew) && (
